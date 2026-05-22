@@ -13,15 +13,15 @@ const sectionRef = ref<HTMLElement | null>(null);
 const techGroups = [
   {
     label: "Backend",
-    items: ["PHP", "Laravel", "Node.js", "Python", "REST APIs"],
+    items: ["PHP", "Symfony", "Java", "Spring", "REST APIs"],
   },
   {
     label: "Frontend",
-    items: ["TypeScript", "Vue 3", "React", "Next.js", "HTML / CSS", "Three.js", "GSAP"],
+    items: ["JavaScript", "React", "HTML / CSS", "Tailwind CSS"],
   },
   {
     label: "Base de datos",
-    items: ["MySQL", "PostgreSQL"],
+    items: ["MySQL", "PostgreSQL", "MariaDB"],
   },
   {
     label: "Herramientas",

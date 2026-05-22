@@ -114,7 +114,7 @@ const skills = [
   ['React',                0.63],
   ['HTML5 / CSS3',         0.70],
   ['Tailwind CSS',         0.60],
-  ['MySQL / PostgreSQL',   0.65],
+  ['MySQL / PostgreSQL / MariaDB', 0.65],
   ['Docker',               0.58],
   ['Git / Linux',          0.70],
   ['Vue 3',                0.54],
