@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *)",
+      "Bash(python -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(item['path']\\) for item in data.get\\('tree',[]\\) if item['type']=='blob']\")",
+      "Bash(git clone *)",
+      "Bash(robocopy \"C:\\\\Users\\\\ruben\\\\OneDrive\\\\Desktop\\\\portfolio-temp\" \"C:\\\\Users\\\\ruben\\\\OneDrive\\\\Desktop\\\\mi-portfolio\" /E /XD \".git\" /NFL /NDL /NJH /NJS)",
+      "Bash(powershell *)",
+      "Bash(Remove-Item -Recurse -Force \"C:\\\\Users\\\\ruben\\\\OneDrive\\\\Desktop\\\\portfolio-temp\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(dir *)",
+      "WebFetch(domain:localhost)",
+      "Bash(npx playwright *)",
+      "Bash(npx playwright@latest screenshot --browser chromium --wait-for-timeout 500 \"http://localhost:5173\" \"C:/Users/ruben/AppData/Local/Temp/preloader.png\")",
+      "Bash(npx playwright@latest screenshot --browser chromium --wait-for-timeout 3000 \"http://localhost:5173#scroll=600\" \"C:/Users/ruben/AppData/Local/Temp/header-check.png\")",
+      "Bash(node -e ' *)",
+      "Bash(where chrome *)",
+      "Bash(where chromium *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Get-Item *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\ruben\\\\OneDrive\\\\Desktop\\\\mi-portfolio\\\\src\\\\three\" -Recurse -Include \"*.ts\", \"*.tsx\", \"*.glb\", \"*.gltf\")",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "WebFetch(domain:github.com)",
+      "Bash(npx vue-tsc *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(Get-ChildItem src/types/, src/assets/ -Recurse)",
+      "Bash(Select-Object FullName)",
+      "Bash(Format-Table -HideTableHeaders)",
+      "PowerShell(git *)"
+    ]
+  }
+}
