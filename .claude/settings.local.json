@@ -31,7 +31,10 @@
       "Bash(Get-ChildItem src/types/, src/assets/ -Recurse)",
       "Bash(Select-Object FullName)",
       "Bash(Format-Table -HideTableHeaders)",
-      "PowerShell(git *)"
+      "PowerShell(git *)",
+      "mcp__claude_ai_Vercel__deploy_to_vercel",
+      "PowerShell(vercel *)",
+      "PowerShell(node generate-cv.js)"
     ]
   }
 }
