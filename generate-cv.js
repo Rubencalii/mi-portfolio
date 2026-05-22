@@ -108,16 +108,17 @@ sep();
 sectionLabel('HABILIDADES');
 
 const skills = [
-  ['PHP / Laravel',        0.93],
-  ['TypeScript',           0.88],
-  ['Vue 3',                0.90],
-  ['React / Next.js',      0.78],
-  ['MySQL / PostgreSQL',   0.83],
-  ['Python',               0.68],
-  ['Node.js',              0.75],
-  ['Three.js / WebGL',     0.72],
-  ['GSAP',                 0.78],
-  ['Git / Linux',          0.90],
+  ['PHP / Symfony',        0.72],
+  ['Java / Spring',        0.62],
+  ['JavaScript',           0.68],
+  ['React',                0.63],
+  ['HTML5 / CSS3',         0.70],
+  ['Tailwind CSS',         0.60],
+  ['MySQL / PostgreSQL',   0.65],
+  ['Docker',               0.58],
+  ['Git / Linux',          0.70],
+  ['Vue 3',                0.54],
+  ['Three.js / WebGL',     0.50],
 ];
 const barH = 3.5;
 const barW = sW;
@@ -134,7 +135,7 @@ sep();
 
 // ── Tools ──
 sectionLabel('HERRAMIENTAS');
-const tools = ['Git', 'Docker', 'Composer', 'NPM / Vite', 'VS Code', 'REST APIs', 'Postman'];
+const tools = ['Git', 'Docker', 'Composer', 'NPM / Vite', 'Postman', 'REST APIs', 'Linux'];
 tools.forEach(t => {
   doc.rect(SIDEBAR_PAD, sY + 3.5, 3, 3).fill(C.accent);
   doc.font('Helvetica').fontSize(8).fillColor(C.sideText)
@@ -176,9 +177,9 @@ const bodyText = (text, opts = {}) => {
 mainSection('PERFIL PROFESIONAL');
 bodyText(
   'Desarrollador Full Stack con formación en DAW y SMR, apasionado por construir aplicaciones ' +
-  'web robustas y escalables de principio a fin. Especializado en backend PHP/Laravel y frontend ' +
-  'Vue 3 + TypeScript, con experiencia en entornos 3D web (Three.js, GSAP) y arquitectura limpia. ' +
-  'Orientado a la calidad del código, el rendimiento y las buenas prácticas.'
+  'web robustas y escalables de principio a fin. Especializado en backend PHP/Symfony y Java/Spring, ' +
+  'y frontend con React, JavaScript y CSS moderno. Familiarizado con entornos 3D web (Three.js) y ' +
+  'orientado a la calidad del código y las buenas prácticas.'
 );
 
 // ── Proyectos ──
