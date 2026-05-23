@@ -40,5 +40,10 @@
   "form-send": "Enviar",
   "form-sending": "Enviando...",
   "form-success": "¡Mensaje enviado! Te respondo pronto.",
-  "form-error": "Error al enviar. Inténtalo de nuevo."
+  "form-error": "Error al enviar. Inténtalo de nuevo.",
+  "form-validation-name": "El nombre es obligatorio",
+  "form-validation-email": "Email inválido",
+  "form-validation-message": "El mensaje es obligatorio",
+  "form-cooldown": "Espera un momento antes de reintentar",
+  "project-not-found": "Proyecto no encontrado"
 }

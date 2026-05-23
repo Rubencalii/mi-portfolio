@@ -9,19 +9,38 @@ const contactElement = ref<HTMLElement | null>(null);
 
 const form = ref({ name: "", email: "", message: "" });
 const status = ref<"idle" | "sending" | "success" | "error">("idle");
+const errors = ref<{ name?: string; email?: string; message?: string }>({});
+const isCoolingDown = ref(false);
+
+let cooldownTimer: ReturnType<typeof setTimeout> | null = null;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COOLDOWN_MS = 15_000;
+
+const validate = (): boolean => {
+  const e: typeof errors.value = {};
+  if (!form.value.name.trim()) e.name = t("form-validation-name");
+  if (!EMAIL_RE.test(form.value.email.trim())) e.email = t("form-validation-email");
+  if (!form.value.message.trim()) e.message = t("form-validation-message");
+  errors.value = e;
+  return Object.keys(e).length === 0;
+};
 
 const sendEmail = async () => {
-  if (status.value === "sending") return;
+  if (status.value === "sending" || status.value === "success" || isCoolingDown.value) return;
+  if (!validate()) return;
+
   status.value = "sending";
+  errors.value = {};
 
   try {
     await emailjs.send(
       import.meta.env.VITE_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
       {
-        from_name: form.value.name,
-        from_email: form.value.email,
-        message: form.value.message,
+        from_name: form.value.name.trim(),
+        from_email: form.value.email.trim(),
+        message: form.value.message.trim(),
       },
       import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
     );
@@ -29,6 +48,11 @@ const sendEmail = async () => {
     form.value = { name: "", email: "", message: "" };
   } catch {
     status.value = "error";
+    isCoolingDown.value = true;
+    cooldownTimer = setTimeout(() => {
+      status.value = "idle";
+      isCoolingDown.value = false;
+    }, COOLDOWN_MS);
   }
 };
 
@@ -39,6 +63,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  if (cooldownTimer) clearTimeout(cooldownTimer);
   transitions.contact.destroy();
 });
 </script>
@@ -51,37 +76,49 @@ onUnmounted(() => {
 
       <form class="contact-form" @submit.prevent="sendEmail" novalidate>
         <div class="contact-form-row">
-          <input
-            v-model="form.name"
-            class="contact-input"
-            type="text"
-            :placeholder="t('form-name')"
-            required
-            :disabled="status === 'sending' || status === 'success'"
-          />
-          <input
-            v-model="form.email"
-            class="contact-input"
-            type="email"
-            :placeholder="t('form-email')"
-            required
-            :disabled="status === 'sending' || status === 'success'"
-          />
+          <div class="contact-field">
+            <input
+              v-model="form.name"
+              class="contact-input"
+              :class="{ 'contact-input-error': errors.name }"
+              type="text"
+              :placeholder="t('form-name')"
+              :disabled="status === 'sending' || status === 'success'"
+              @input="errors.name = undefined"
+            />
+            <span v-if="errors.name" class="contact-field-error">{{ errors.name }}</span>
+          </div>
+          <div class="contact-field">
+            <input
+              v-model="form.email"
+              class="contact-input"
+              :class="{ 'contact-input-error': errors.email }"
+              type="email"
+              :placeholder="t('form-email')"
+              :disabled="status === 'sending' || status === 'success'"
+              @input="errors.email = undefined"
+            />
+            <span v-if="errors.email" class="contact-field-error">{{ errors.email }}</span>
+          </div>
         </div>
-        <textarea
-          v-model="form.message"
-          class="contact-input contact-textarea"
-          :placeholder="t('form-message')"
-          rows="4"
-          required
-          :disabled="status === 'sending' || status === 'success'"
-        ></textarea>
+        <div class="contact-field">
+          <textarea
+            v-model="form.message"
+            class="contact-input contact-textarea"
+            :class="{ 'contact-input-error': errors.message }"
+            :placeholder="t('form-message')"
+            rows="4"
+            :disabled="status === 'sending' || status === 'success'"
+            @input="errors.message = undefined"
+          ></textarea>
+          <span v-if="errors.message" class="contact-field-error">{{ errors.message }}</span>
+        </div>
         <div class="contact-form-footer">
           <button
             type="submit"
             class="contact-send"
             :class="{ 'contact-send-loading': status === 'sending', 'contact-send-done': status === 'success' }"
-            :disabled="status === 'sending' || status === 'success'"
+            :disabled="status === 'sending' || status === 'success' || isCoolingDown"
           >
             <span v-if="status === 'idle' || status === 'error'">{{ t("form-send") }}</span>
             <span v-else-if="status === 'sending'">{{ t("form-sending") }}</span>
@@ -91,7 +128,7 @@ onUnmounted(() => {
             {{ t("form-success") }}
           </p>
           <p v-if="status === 'error'" class="contact-feedback contact-feedback-err">
-            {{ t("form-error") }}
+            {{ isCoolingDown ? t("form-cooldown") : t("form-error") }}
           </p>
         </div>
       </form>
@@ -192,6 +229,20 @@ onUnmounted(() => {
     }
   }
 
+  &-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+
+    &-error {
+      font-size: var(--font-size-xs, 11px);
+      font-weight: 600;
+      color: #e05252;
+      padding-left: 4px;
+    }
+  }
+
   &-input {
     width: 100%;
     background-color: var(--color-beige-500);
@@ -220,6 +271,10 @@ onUnmounted(() => {
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+
+    &-error {
+      border-color: #e05252;
     }
   }
 

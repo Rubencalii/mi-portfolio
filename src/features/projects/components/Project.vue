@@ -7,6 +7,7 @@ import ProjectContent from "./ProjectContent.vue";
 import Footer from "../../../components/Footer.vue";
 import { locale } from "../../../i18n/store";
 import { lenis } from "../../../composables/useScroll";
+import { t } from "../../../i18n/utils/translate";
 
 import type { Locale } from "../../../i18n/types";
 
@@ -57,8 +58,11 @@ watch(
     ]"
   >
     <div :class="['project-content-wrapper', projectVisible && `project-content-wrapper-visible`]">
+      <div v-if="error && !loading" class="project-not-found">
+        <p>{{ t("project-not-found") }}</p>
+      </div>
       <ProjectContent
-        v-if="content && recentProjectId && projectVisible"
+        v-else-if="content && recentProjectId && projectVisible"
         :content="content"
         :projectId="recentProjectId"
       />
@@ -85,6 +89,15 @@ watch(
     &-visible {
       opacity: 1;
     }
+  }
+
+  &-not-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-300);
   }
 
   &-footer {

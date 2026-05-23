@@ -40,5 +40,10 @@
   "form-send": "Send",
   "form-sending": "Sending...",
   "form-success": "Message sent! I'll get back to you soon.",
-  "form-error": "Failed to send. Please try again."
+  "form-error": "Failed to send. Please try again.",
+  "form-validation-name": "Name is required",
+  "form-validation-email": "Invalid email",
+  "form-validation-message": "Message is required",
+  "form-cooldown": "Please wait a moment before retrying",
+  "project-not-found": "Project not found"
 }
