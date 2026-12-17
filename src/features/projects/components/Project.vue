@@ -16,8 +16,14 @@ const content = ref(null);
 const error = ref<Error | null>(null);
 
 const fetchProject = async (project: string | undefined) => {
+  // Al entrar directamente en /project/<slug> el idioma aún no está cargado:
+  // esperar a que llegue (el watch vuelve a llamar) en vez de marcar error.
+  if (!locale.value || !project) return;
+  loading.value = true;
+  error.value = null;
   try {
-    const module = await projectModules[locale.value as Locale][project as string].default;
+    const module = projectModules[locale.value as Locale][project]?.default;
+    if (!module) throw new Error(`Unknown project ${project}`);
     content.value = module;
     loading.value = false;
   } catch (err) {
