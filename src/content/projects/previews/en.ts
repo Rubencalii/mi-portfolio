@@ -2,6 +2,12 @@ import type { ProjectPreview } from "../../types";
 
 export default [
   {
+    title: "JARVIS",
+    slug: "jarvis",
+    thumbnail: "/projects/jarvis-hud.webp",
+    description: "Personal assistant on a home server",
+  },
+  {
     title: "TFG 2026",
     slug: "tfg",
     thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop&q=80",

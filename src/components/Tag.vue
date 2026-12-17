@@ -57,6 +57,16 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
       color: white;
     }
 
+    &-docker {
+      background-color: #2496ed;
+      color: white;
+    }
+
+    &-fastapi {
+      background-color: #009688;
+      color: white;
+    }
+
     &-three {
       background-color: #ed9c55;
       color: #492708;

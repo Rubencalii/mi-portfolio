@@ -18,7 +18,9 @@ export type TagVariant =
   | "laravel"
   | "vue"
   | "mysql"
-  | "python";
+  | "python"
+  | "docker"
+  | "fastapi";
 
 export const tagLabels = {
   three: "Three.js",
@@ -41,4 +43,6 @@ export const tagLabels = {
   vue: "Vue.js",
   mysql: "MySQL",
   python: "Python",
+  docker: "Docker",
+  fastapi: "FastAPI",
 } as const satisfies Record<TagVariant, string>;
